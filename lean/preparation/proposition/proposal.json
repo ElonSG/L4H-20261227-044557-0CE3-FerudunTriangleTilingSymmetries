@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "equilateral triangle of side n",
+      "id": "board",
+      "lean_fragment": "x 0 + x 1 + x 2 = 3 * (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyiamonds",
+      "id": "connected",
+      "lean_fragment": "s.card = n ∧ ferudunConnected s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rotation, reflection and translation of the grid",
+      "id": "congruent",
+      "lean_fragment": "s.image (fun x i => e * x (σ i) + 3 * b i) = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n congruent polyiamonds",
+      "id": "count",
+      "lean_fragment": "u.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "cover",
+      "lean_fragment": "ferudunCell n x ↔ ∃ s ∈ u, x ∈ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "disjoint",
+      "lean_fragment": "∀ x ∈ s, x ∈ t → s = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no tiling has a reflection symmetry",
+      "id": "mirror",
+      "lean_fragment": "ferudunAct σ u ≠ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3-fold rotational symmetry",
+      "id": "rotation",
+      "lean_fragment": "u ∈ r ↔ ferudunTiling n u ∧ ferudunAct σ u = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2, 94",
+      "id": "three",
+      "lean_fragment": "ferudunSymmetryCounts 3 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "94, 8",
+      "id": "twelve",
+      "lean_fragment": "ferudunSymmetryCounts 12 94",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8 and 17466",
+      "id": "twentyfour",
+      "lean_fragment": "ferudunSymmetryCounts 24 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "17466 tilings",
+      "id": "twentyseven",
+      "lean_fragment": "ferudunSymmetryCounts 27 17466",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a3819aaa2939497839ca132a9d316f46c6804bea",
+  "reading": {
+    "en": {
+      "contribution": "These counts distinguish rotational symmetry from mirror symmetry and connect the two ways to count a tiling.",
+      "credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+      "motivation": "Rotating a board can move every piece yet leave the pattern unchanged. Which of the listed tilings behave this way?",
+      "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nKeep the board fixed. For $n=3,12,24,27$ no tiling is fixed by a reflection of the board. The numbers of tilings fixed by a rotation through $120^\\circ$ are respectively $2,94,8,17466$. The inverse rotation fixes the same tilings.",
+      "title": "Symmetries of congruent polyiamond tilings at four triangle sizes"
+    },
+    "zh": {
+      "contribution": "两组计数区分旋转对称与镜面对称，也联系起固定方位与合并对称后的铺法数。",
+      "credit": "Alper Ferudun 给出了两种计数约定下的数据、图例及枚举程序。",
+      "motivation": "旋转大三角形可以让每块都换位置，整个图案却保持不变。原文列举的铺法中有多少具有这种性质？",
+      "statement": "在单位三角格中，对整数 $n\\ge1$ 取边长为 $n$ 的正三角形。把它的 $n^2$ 个单位三角形分成 $n$ 块不编号的拼块，每块含 $n$ 格，块内任意两格能沿共用整条边的格子相连。任意一块都能通过保持整个三角格的平移、旋转、反射或其复合移到另一块上。\n\n固定大三角形的方位。对 $n=3,12,24,27$，不存在经大三角形的任一镜面反射后保持不变的铺法。旋转 $120^\\circ$ 后保持不变的铺法依次有 $2,94,8,17466$ 种。反向旋转保持不变的铺法与之相同。",
+      "title": "四种边长下正三角形全等拼块铺法的对称性"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-044557-0CE3-FerudunTriangleTilingSymmetries",
+  "review_scope": {
+    "boundary_cases": "Neither symmetry test includes the identity. Unlabelled pieces need only be preserved as a set.",
+    "correspondence": {
+      "conclusion": "The three nonidentity permutations squaring to the identity are the reflections. The two nonidentity permutations cubing to the identity are rotations through a third of a turn in opposite directions. Equality of sets allows the symmetry to permute pieces. Count every fixed tiling on the board exactly once.",
+      "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. The three nonidentity permutations squaring to the identity are the reflections. The two nonidentity permutations cubing to the identity are rotations through a third of a turn in opposite directions. Equality of sets allows the symmetry to permute pieces. Count every fixed tiling on the board exactly once.",
+      "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+      "hypotheses": "The four specified sides. Keep the whole board in a fixed position.",
+      "reviewer": "site-review-4s9AiDaUjqB-XpoqEGv8ndfgsb37Gh3vI2xWq975hMk",
+      "scope": "Neither symmetry test includes the identity. Unlabelled pieces need only be preserved as a set.",
+      "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nKeep the board fixed. For $n=3,12,24,27$ no tiling is fixed by a reflection of the board. The numbers of tilings fixed by a rotation through $120^\\circ$ are respectively $2,94,8,17466$. The inverse rotation fixes the same tilings."
+    },
+    "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+    "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+    "nonvacuity": "Side three has two mirror-image tilings, each fixed by a third of a turn.",
+    "preparer": "site-publication-a3819aaa2939497839ca132a9d316f46c6804bea",
+    "reviewer": "site-review-4s9AiDaUjqB-XpoqEGv8ndfgsb37Gh3vI2xWq975hMk",
+    "source_sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5",
+    "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to six, reflection and rotation counts on the fixed triangle.",
+    "path": "README.md",
+    "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+    "revision": "a3819aaa2939497839ca132a9d316f46c6804bea",
+    "sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5"
+  },
+  "source_digest": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5",
+  "sources": {
+    "README.md": {
+      "sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Image\nimport Mathlib.Data.Fintype.Pi\n\ndef ferudunCell (n : ℕ) (x : Fin 3 → ℤ) : Prop :=\n  x 0 + x 1 + x 2 = 3 * (n : ℤ) ∧\n  (∃ r : ℤ, (r = 1 ∨ r = 2) ∧ ∀ i, 0 < x i ∧ x i % 3 = r)\n\ndef ferudunAdjacent (x y : Fin 3 → ℤ) : Prop :=\n  (x 0 - y 0)^2 + (x 1 - y 1)^2 + (x 2 - y 2)^2 = 6\n\ndef ferudunConnected (s : Finset (Fin 3 → ℤ)) : Prop :=\n  s.Nonempty ∧ ∀ t : Finset (Fin 3 → ℤ), t ⊆ s → t.Nonempty → t ≠ s →\n    ∃ x ∈ t, ∃ y ∈ s, y ∉ t ∧ ferudunAdjacent x y\n\ndef ferudunCongruent (s t : Finset (Fin 3 → ℤ)) : Prop :=\n  ∃ (σ : Equiv.Perm (Fin 3)) (e : ℤ) (b : Fin 3 → ℤ),\n    (e = 1 ∨ e = -1) ∧\n    s.image (fun x i => e * x (σ i) + 3 * b i) = t\n\ndef ferudunTiling (n : ℕ) (u : Finset (Finset (Fin 3 → ℤ))) : Prop :=\n  u.card = n ∧\n  (∀ s ∈ u, s.card = n ∧ ferudunConnected s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ferudunCongruent s t) ∧\n  (∀ x, ferudunCell n x ↔ ∃ s ∈ u, x ∈ s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ∀ x ∈ s, x ∈ t → s = t)\n\ndef ferudunAct (σ : Equiv.Perm (Fin 3)) (u : Finset (Finset (Fin 3 → ℤ))) :\n    Finset (Finset (Fin 3 → ℤ)) :=\n  u.image (fun s => s.image (fun x i => x (σ i)))\n\ndef ferudunSymmetryCounts (n m : ℕ) : Prop :=\n  (∀ (σ : Equiv.Perm (Fin 3)), (∃ i, σ i ≠ i) → (∀ i, σ (σ i) = i) →\n    ∀ u, ferudunTiling n u → ferudunAct σ u ≠ u) ∧\n  (∀ (σ : Equiv.Perm (Fin 3)), (∃ i, σ i ≠ i) → (∀ i, σ (σ (σ i)) = i) →\n    ∃ r : Finset (Finset (Finset (Fin 3 → ℤ))), r.card = m ∧\n      ∀ u, u ∈ r ↔ ferudunTiling n u ∧ ferudunAct σ u = u)\n\ndef wishpool_target_prop : Prop :=\n  ferudunSymmetryCounts 3 2 ∧ ferudunSymmetryCounts 12 94 ∧\n  ferudunSymmetryCounts 24 8 ∧ ferudunSymmetryCounts 27 17466\n",
+    "state": "preparing",
+    "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168"
+  },
+  "target_id": "proposition"
+}
