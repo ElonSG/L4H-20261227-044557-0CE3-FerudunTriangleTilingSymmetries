@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168",
-      "source": {
-        "revision": "a3819aaa2939497839ca132a9d316f46c6804bea",
-        "path": "README.md",
-        "sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5",
-        "authors": [
-          "Alper Ferudun"
-        ],
-        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to six, reflection and rotation counts on the fixed triangle.",
-        "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nKeep the board fixed. For $n=3,12,24,27$ no tiling is fixed by a reflection of the board. The numbers of tilings fixed by a rotation through $120^\\circ$ are respectively $2,94,8,17466$. The inverse rotation fixes the same tilings.",
@@ -35,7 +23,43 @@
           "title": "四种边长下正三角形全等拼块铺法的对称性",
           "value": "两组计数区分旋转对称与镜面对称，也联系起固定方位与合并对称后的铺法数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Neither symmetry test includes the identity. Unlabelled pieces need only be preserved as a set.",
+        "correspondence": {
+          "conclusion": "The three nonidentity permutations squaring to the identity are the reflections. The two nonidentity permutations cubing to the identity are rotations through a third of a turn in opposite directions. Equality of sets allows the symmetry to permute pieces. Count every fixed tiling on the board exactly once.",
+          "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. The three nonidentity permutations squaring to the identity are the reflections. The two nonidentity permutations cubing to the identity are rotations through a third of a turn in opposite directions. Equality of sets allows the symmetry to permute pieces. Count every fixed tiling on the board exactly once.",
+          "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+          "hypotheses": "The four specified sides. Keep the whole board in a fixed position.",
+          "reviewer": "site-review-4s9AiDaUjqB-XpoqEGv8ndfgsb37Gh3vI2xWq975hMk",
+          "scope": "Neither symmetry test includes the identity. Unlabelled pieces need only be preserved as a set.",
+          "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nKeep the board fixed. For $n=3,12,24,27$ no tiling is fixed by a reflection of the board. The numbers of tilings fixed by a rotation through $120^\\circ$ are respectively $2,94,8,17466$. The inverse rotation fixes the same tilings."
+        },
+        "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+        "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+        "evidence": {
+          "audit_sha256": "509e600ef7ed19c3b53aaba42d3dad96e84110128a6d85bea59f28e3bceee455",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01d39be52e09318853e67c54e0d54eea7c79e04de3f7b4351a2c3c80720b7b99"
+        },
+        "nonvacuity": "Side three has two mirror-image tilings, each fixed by a third of a turn.",
+        "preparer": "site-publication-a3819aaa2939497839ca132a9d316f46c6804bea",
+        "reviewer": "site-review-4s9AiDaUjqB-XpoqEGv8ndfgsb37Gh3vI2xWq975hMk",
+        "source_sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5",
+        "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168"
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to six, reflection and rotation counts on the fixed triangle.",
+        "path": "README.md",
+        "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions.",
+        "revision": "a3819aaa2939497839ca132a9d316f46c6804bea",
+        "sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5"
+      },
+      "state": "ready",
+      "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168"
     }
   }
 }
