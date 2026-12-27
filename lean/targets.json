@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-044557-0CE3-FerudunTriangleTilingSymmetries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "52706ad089650f5c73f6de8e4c98bd9eec3b33079563b7aaeec454c192aea168",
+      "source": {
+        "revision": "a3819aaa2939497839ca132a9d316f46c6804bea",
+        "path": "README.md",
+        "sha256": "8e37adad9192ba4746f4d91294139d5389ba64c2265ab4b6ae9dd1c7e83dbcd5",
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to six, reflection and rotation counts on the fixed triangle.",
+        "prior_credit": "Alper Ferudun supplied the data, examples and enumeration program for both counting conventions."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nKeep the board fixed. For $n=3,12,24,27$ no tiling is fixed by a reflection of the board. The numbers of tilings fixed by a rotation through $120^\\circ$ are respectively $2,94,8,17466$. The inverse rotation fixes the same tilings.",
+          "title": "Symmetries of congruent polyiamond tilings at four triangle sizes",
+          "value": "These counts distinguish rotational symmetry from mirror symmetry and connect the two ways to count a tiling."
+        },
+        "zh": {
+          "statement": "在单位三角格中，对整数 $n\\ge1$ 取边长为 $n$ 的正三角形。把它的 $n^2$ 个单位三角形分成 $n$ 块不编号的拼块，每块含 $n$ 格，块内任意两格能沿共用整条边的格子相连。任意一块都能通过保持整个三角格的平移、旋转、反射或其复合移到另一块上。\n\n固定大三角形的方位。对 $n=3,12,24,27$，不存在经大三角形的任一镜面反射后保持不变的铺法。旋转 $120^\\circ$ 后保持不变的铺法依次有 $2,94,8,17466$ 种。反向旋转保持不变的铺法与之相同。",
+          "title": "四种边长下正三角形全等拼块铺法的对称性",
+          "value": "两组计数区分旋转对称与镜面对称，也联系起固定方位与合并对称后的铺法数。"
+        }
+      }
+    }
+  }
 }
